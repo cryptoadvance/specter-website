@@ -4,6 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <!-- Stylesheets and fonts may only come from this site. This also stops the
+         newsletter form's script from pulling in Google Fonts. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="style-src 'self' 'unsafe-inline'; font-src 'self' data:"
+    />
+
     <!-- Per-page SEO tags (title, description, OG, Twitter, JSON-LD, canonical)
          are injected at build time via react-helmet-async + vite-prerender-plugin.
          A default <title> is provided as a fallback for the SPA catch-all route. -->
@@ -16,8 +23,8 @@
     <!-- Theme -->
     <meta name="theme-color" content="#0a0e1a" />
 
-    <!-- Fonts: Inter is loaded via index.css (@import), which is the only
-         typeface actually referenced by tailwind.config.ts / index.css. -->
+    <!-- Fonts: Roboto is bundled with the site and imported in index.css.
+         Do not load fonts from third-party servers. -->
   </head>
   <body>
     <div id="root"></div>
