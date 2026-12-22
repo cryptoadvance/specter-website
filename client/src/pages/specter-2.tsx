@@ -1,9 +1,24 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Layout from "@/components/Layout";
 import SEO from "@/components/SEO";
 import "./specter-2.css";
 
 import heroImage from "@assets/specter2/hero-front-back.webp";
+import tutorialPreview from "@assets/specter2/tutorial-preview.jpg";
+import lunaticoinPhoto from "@assets/specter2/community/lunaticoin.jpg";
+import bengweeksPhoto from "@assets/specter2/community/bengweeks.jpg";
+import svrgntyPhoto from "@assets/specter2/community/svrgnty.jpg";
+import sethzero1Photo from "@assets/specter2/community/sethzero1.jpg";
+import clavastackPhoto from "@assets/specter2/community/clavastack.jpg";
+import specterdiyVideoPhoto from "@assets/specter2/community/specterdiy-video.jpg";
+import btcmachinist1Photo from "@assets/specter2/community/btcmachinist-1.jpg";
+import btcmachinist2Photo from "@assets/specter2/community/btcmachinist-2.jpg";
+import btcmachinist3Photo from "@assets/specter2/community/btcmachinist-3.jpg";
+import btcmachinist4Photo from "@assets/specter2/community/btcmachinist-4.jpg";
+import schnuartz1Photo from "@assets/specter2/community/schnuartz-1.jpg";
+import schnuartz2Photo from "@assets/specter2/community/schnuartz-2.jpg";
+import sandlabs21Photo from "@assets/specter2/community/sandlabs-21.jpg";
+import specterdiySquadPhoto from "@assets/specter2/community/specterdiy-squad.jpg";
 
 const NEWSLETTER_URL = "https://clavastack.com/specter-2/newsletter";
 const TUTORIAL_ID = "kTVC1R7nEdc";
@@ -132,46 +147,47 @@ const printFiles = [
 ];
 
 // Posts from the community, newest first. Captions are our own words. The photos are
-// loaded straight from X (none are stored in this repo) and link to the original post.
+// copies kept in this repo, so that visitors' browsers do not contact X, and link to
+// the original post.
 const communityPosts = [
   {
     id: "2134272778261971161",
-    images: ["https://pbs.twimg.com/media/HZ51vMPWkAAdTvQ?format=jpg&name=small"],
+    images: [lunaticoinPhoto],
     author: "lunaticoin",
     date: "19 Dec 2026",
     text: "The ESP32-P4 board that SeedSigner, Specter and Kern use or will use, next to Alby's Goldfish. (Spanish)",
   },
   {
     id: "2132308149751197945",
-    images: ["https://pbs.twimg.com/media/HZd69c_WIAACtG9?format=jpg&name=small"],
+    images: [bengweeksPhoto],
     author: "BenGWeeks",
     date: "14 Dec 2026",
     text: "Next on the print list.",
   },
   {
     id: "2131452668992254128",
-    images: ["https://pbs.twimg.com/media/HZRw41jXQAAuzaa?format=jpg&name=small"],
+    images: [svrgntyPhoto],
     author: "svrgnty",
     date: "11 Dec 2026",
     text: "The ESP32-P4 trifecta: SeedSigner, Kern and Specter side by side.",
   },
   {
     id: "2126791552307769596",
-    images: ["https://pbs.twimg.com/card_img/2133030199688114176/R-rShQTD?format=jpg&name=small"],
+    images: [sethzero1Photo],
     author: "SethZero1",
     date: "28 Nov 2026",
     text: "Printed the case by Printer Go Brrr for the ESP32-P4 and says it fits perfectly.",
   },
   {
     id: "2126320577430315221",
-    images: ["https://pbs.twimg.com/media/HYIroPdWgAE0DGe?format=jpg&name=small"],
+    images: [clavastackPhoto],
     author: "ClavaStack",
     date: "27 Nov 2026",
     text: "The ESP32-P4 Builder Set launches: everything for a DIY Specter 2, no soldering needed.",
   },
   {
     id: "2122706513848414345",
-    images: ["https://pbs.twimg.com/ext_tw_video_thumb/2122706324702052353/pu/img/Y9XTnjMvDDFCu-r6.jpg"],
+    images: [specterdiyVideoPhoto],
     video: true,
     author: "SpecterDIY",
     date: "17 Nov 2026",
@@ -179,28 +195,28 @@ const communityPosts = [
   },
   {
     id: "2117779630073479217",
-    images: ["https://pbs.twimg.com/media/HWPdUqeWsAAmvWJ?format=jpg&name=small", "https://pbs.twimg.com/media/HWPdVOxX0AA9xrN?format=jpg&name=small", "https://pbs.twimg.com/media/HWPdVsNWQAAm2pn?format=jpg&name=small", "https://pbs.twimg.com/media/HWPdWJ8XsAA2dg2?format=jpg&name=small"],
+    images: [btcmachinist1Photo, btcmachinist2Photo, btcmachinist3Photo, btcmachinist4Photo],
     author: "BTCMachinist",
     date: "4 Nov 2026",
     text: "Progress on a CNC billet aluminium case for the 4.3 inch board.",
   },
   {
     id: "2114369992569377253",
-    images: ["https://pbs.twimg.com/media/HVfASryWIAAFkIt?format=jpg&name=small", "https://pbs.twimg.com/media/HVfATINW4AAcJkL?format=jpg&name=small"],
+    images: [schnuartz1Photo, schnuartz2Photo],
     author: "Schnuartz",
     date: "25 Oct 2026",
     text: "An experimental Specter DIY port spotted at the Lugano Plan B conference, signing testnet transactions.",
   },
   {
     id: "2108651072688636129",
-    images: ["https://pbs.twimg.com/media/HUNu22UXAAA8w1B?format=jpg&name=small"],
+    images: [sandlabs21Photo],
     author: "SandLabs_21",
     date: "9 Oct 2026",
     text: "Adapting the Specter DIY hardware to the ESP32-P4.",
   },
   {
     id: "2103784681397440797",
-    images: ["https://pbs.twimg.com/media/HTIeUfuXMAMtL0A?format=jpg&name=small"],
+    images: [specterdiySquadPhoto],
     author: "SpecterDIY",
     date: "26 Sep 2026",
     text: "DIY hardware wallet squad spotted in the Kern DIY Bitcoin group.",
@@ -210,43 +226,29 @@ const communityPosts = [
 const external = { target: "_blank", rel: "noopener noreferrer" };
 
 function Tutorial() {
-  // The preview picture comes from YouTube's image server. The player is only loaded after a click.
-  const [play, setPlay] = useState(false);
-
+  // The preview picture is a copy kept in this repo and there is no embedded player,
+  // so nothing is loaded from YouTube. Only a click leads there.
   return (
-    <div className="s2-box aspect-video">
-      {play ? (
-        <iframe
-          className="w-full h-full"
-          src={`https://www.youtube-nocookie.com/embed/${TUTORIAL_ID}?autoplay=1`}
-          title="Build the Specter 2: Full DIY Tutorial (ESP32-P4)"
-          allow="autoplay; encrypted-media; picture-in-picture"
-          allowFullScreen
-        />
-      ) : (
-        <button
-          type="button"
-          onClick={() => setPlay(true)}
-          className="group relative w-full h-full overflow-hidden flex flex-col items-center justify-center gap-4 p-4 text-center"
-        >
-          <img
-            src={`https://i.ytimg.com/vi/${TUTORIAL_ID}/maxresdefault.jpg`}
-            alt=""
-            loading="lazy"
-            referrerPolicy="no-referrer"
-            className="absolute inset-0 w-full h-full object-cover blur-[3px] scale-105 opacity-60"
-          />
-          <span className="relative z-10 s2-btn s2-btn-solid">▶ Play tutorial</span>
-          {/* At the bottom, so that it does not sit on the lettering of the picture. */}
-          <span className="absolute inset-x-0 bottom-0 px-4 pt-8 pb-3 bg-gradient-to-t from-[#04070b] to-transparent">
-            <span className="block text-sm sm:text-lg font-bold">
-              Build the Specter 2: Full DIY Tutorial (ESP32-P4)
-            </span>
-            <span className="block text-xs text-gray-300">Loads the video from YouTube</span>
-          </span>
-        </button>
-      )}
-    </div>
+    <a
+      className="s2-box group relative flex aspect-video overflow-hidden items-center justify-center p-4 text-center"
+      href={`https://www.youtube.com/watch?v=${TUTORIAL_ID}`}
+      {...external}
+    >
+      <img
+        src={tutorialPreview}
+        alt=""
+        loading="lazy"
+        className="absolute inset-0 w-full h-full object-cover blur-[3px] scale-105 opacity-60"
+      />
+      <span className="relative z-10 s2-btn s2-btn-solid">▶ Watch on YouTube</span>
+      {/* At the bottom, so that it does not sit on the lettering of the picture. */}
+      <span className="absolute inset-x-0 bottom-0 px-4 pt-8 pb-3 bg-gradient-to-t from-[#04070b] to-transparent">
+        <span className="block text-sm sm:text-lg font-bold">
+          Build the Specter 2: Full DIY Tutorial (ESP32-P4)
+        </span>
+        <span className="block text-xs text-gray-300">Opens YouTube</span>
+      </span>
+    </a>
   );
 }
 
@@ -274,7 +276,6 @@ function PostCard({ post, copy }: { post: (typeof communityPosts)[number]; copy?
                 src={src}
                 alt={`Photo from @${post.author}'s post`}
                 draggable={false}
-                referrerPolicy="no-referrer"
                 className="w-full h-full min-h-0 object-cover"
               />
             ))}
@@ -509,11 +510,6 @@ export default function Specter2() {
             </p>
             <div className="max-w-3xl">
               <Tutorial />
-              <p className="mt-4 text-sm">
-                <a className="s2-link" href={`https://www.youtube.com/watch?v=${TUTORIAL_ID}`} {...external}>
-                  Watch on YouTube
-                </a>
-              </p>
             </div>
           </section>
 
