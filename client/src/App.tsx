@@ -8,6 +8,7 @@ import Home from "@/pages/home";
 import Desktop from "@/pages/desktop";
 import Downloads from "@/pages/downloads";
 import Hardware from "@/pages/hardware";
+import Specter2 from "@/pages/specter-2";
 import Vendors from "@/pages/vendors";
 import BuildGuide from "@/pages/build-guide";
 import Contact from "@/pages/contact";
@@ -39,6 +40,7 @@ function Router() {
         <Route path="/desktop" component={Desktop} />
         <Route path="/downloads" component={Downloads} />
         <Route path="/hardware" component={Hardware} />
+        <Route path="/specter-2" component={Specter2} />
         <Route path="/vendors" component={Vendors} />
         <Route path="/build-guide" component={BuildGuide} />
         <Route path="/contact" component={Contact} />

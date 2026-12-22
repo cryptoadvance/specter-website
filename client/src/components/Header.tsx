@@ -21,6 +21,7 @@ const desktopLinks: NavItem[] = [
 
 const hardwareLinks: NavItem[] = [
   { label: "Hardware Overview", href: "/hardware" },
+  { label: "Specter 2 Prototype", href: "/specter-2" },
   { label: "Vendors", href: "/vendors" },
   { label: "Build Guide", href: "/build-guide" },
 ];
@@ -38,7 +39,7 @@ export default function Header({ onHomeClick }: HeaderProps) {
 
   const isActive = (path: string) => location === path;
   const isHardwareActive = () =>
-    ["/hardware", "/vendors", "/build-guide"].includes(location);
+    ["/hardware", "/specter-2", "/vendors", "/build-guide"].includes(location);
   const isDesktopActive = () => ["/desktop", "/downloads"].includes(location);
 
   const toggleDropdown = (key: DropdownKey) => {

@@ -55,6 +55,7 @@ const ROUTES = [
   "/",
   "/desktop",
   "/hardware",
+  "/specter-2",
   "/downloads",
   "/vendors",
   "/build-guide",
