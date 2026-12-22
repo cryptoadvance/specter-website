@@ -659,9 +659,9 @@
         // Render the widget in the container
         render: function() {
             // Blink logos for both light and dark modes with absolute URLs
-                    const blinkLogoLight = 'https://blinkbitcoin.github.io/donation-button.blink.sv/img/blink-light.svg';
-        const blinkLogoDark = 'https://blinkbitcoin.github.io/donation-button.blink.sv/img/blink-dark.svg';
-        const checkmarkSvg = 'https://blinkbitcoin.github.io/donation-button.blink.sv/img/successcheckmark.svg';
+                    const blinkLogoLight = '/images/donate/blink-light.svg';
+        const blinkLogoDark = '/images/donate/blink-dark.svg';
+        const checkmarkSvg = '/images/donate/successcheckmark.svg';
             
             // Define CSS colors based on the Specter brand
             const colors = {
@@ -685,7 +685,6 @@
             const logo = isDark ? blinkLogoDark : blinkLogoLight;
             
             const styles = `
-                @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap');
                 
                 /* CSS Variables for theming */
                 .blink-pay-widget {
@@ -696,7 +695,7 @@
                     --blink-secondary-bg-color: ${secondaryBgColor};
                     --blink-button-width: ${this.buttonWidth ? this.buttonWidth + 'px' : '310px'};
                     --blink-widget-width: ${this.buttonWidth ? this.buttonWidth + 'px' : '370px'};
-                    --blink-font-family: 'IBM Plex Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                    --blink-font-family: 'Roboto Variable', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
                 }
                 
                 /* CSS Reset for Blink Pay Widget - only critical resets need !important */
@@ -1619,7 +1618,7 @@
             countdownElement.style.cssText = `
                 text-align: center !important;
                 font-size: 11px !important;
-                font-family: 'IBM Plex Sans', sans-serif !important;
+                font-family: 'Roboto Variable', sans-serif !important;
                 color: #666666 !important;
                 margin-bottom: 5px !important;
                 font-weight: 400 !important;
@@ -1656,8 +1655,8 @@
             this.countdownInterval = countdownInterval;
             
             // Generate clean, maximally scannable QR code - keep larger size for better scanning
-            const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(paymentRequest)}`;
-            this.log(`Generating clean QR code: ${qrUrl}`);
+            // Drawn in the browser, so the payment request is not sent to anyone else.
+            const qrUrl = window.createQrDataUrl(paymentRequest);
             
             const qrImage = document.createElement('img');
             qrImage.src = qrUrl;
@@ -1783,93 +1782,6 @@
             });
             
             this.setButtonLoading(false);
-        },
-        
-        // Generate QR code with logo overlay using canvas
-        generateQRWithLogo: function(paymentRequest, container) {
-            this.log(`Generating QR code with logo overlay for payment request`);
-            
-            // Clear container
-            container.innerHTML = '';
-            
-            // Generate QR code using qrserver.com with high error correction for logo overlay
-            const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(paymentRequest)}&ecc=H`;
-            this.log(`Generating base QR code: ${qrUrl}`);
-            
-            // Create an img element as fallback (in case canvas fails)
-            const fallbackImg = document.createElement('img');
-            fallbackImg.src = qrUrl;
-            fallbackImg.alt = this.t('qrCodeAlt');
-            fallbackImg.style.width = '110px';
-            fallbackImg.style.height = '110px';
-            fallbackImg.style.backgroundColor = 'white';
-            fallbackImg.style.borderRadius = '8px';
-            fallbackImg.style.padding = '5px';
-            
-            // Create canvas for compositing
-            const canvas = document.createElement('canvas');
-            canvas.width = 110;
-            canvas.height = 110;
-            canvas.style.width = '110px';
-            canvas.style.height = '110px';
-            canvas.style.backgroundColor = 'white';
-            canvas.style.borderRadius = '8px';
-            canvas.style.padding = '8px';
-            const ctx = canvas.getContext('2d');
-            
-            // Load QR code image
-            const qrImage = new Image();
-            qrImage.crossOrigin = 'anonymous';
-            
-            qrImage.onload = () => {
-                this.log(`QR code image loaded successfully`);
-                
-                // Draw QR code on canvas
-                ctx.drawImage(qrImage, 0, 0, 110, 110);
-                
-                // Load and draw the Blink logo
-                const logoImage = new Image();
-                logoImage.crossOrigin = 'anonymous';
-                
-                logoImage.onload = () => {
-                    this.log(`Logo image loaded successfully`);
-                    
-                    // Calculate logo size (10% of QR code for good balance)
-                    const logoSize = Math.round(110 * 0.10);
-                    const logoX = (110 - logoSize) / 2;
-                    const logoY = (110 - logoSize) / 2;
-                    
-                    // Draw logo centered on QR code
-                    ctx.drawImage(logoImage, logoX, logoY, logoSize, logoSize);
-                    
-                    this.log(`Successfully generated QR code with Blink logo overlay (${logoSize}px)`);
-                    
-                    // Replace fallback image with canvas
-                    container.removeChild(fallbackImg);
-                    container.appendChild(canvas);
-                };
-                
-                logoImage.onerror = (error) => {
-                    this.log(`Failed to load logo image:`, error);
-                    this.log(`Logo URL attempted: https://blinkbitcoin.github.io/donation-button.blink.sv/img/blink_qr.svg`);
-                    // Keep the fallback QR without logo
-                };
-                
-                // Use absolute URL for the blink_qr.svg logo
-                logoImage.src = 'https://blinkbitcoin.github.io/donation-button.blink.sv/img/blink_qr.svg';
-            };
-            
-            qrImage.onerror = (error) => {
-                this.log(`Failed to load QR code image:`, error);
-                // Fallback: show basic error message
-                container.innerHTML = '<p style="color: red; text-align: center;">Failed to generate QR code</p>';
-            };
-            
-            // Start by showing fallback image immediately
-            container.appendChild(fallbackImg);
-            
-            // Start loading QR image
-            qrImage.src = qrUrl;
         },
         
         // Subscribe to payment status updates
@@ -2171,7 +2083,7 @@
                 padding: 6px 12px !important;
                 font-size: 12px !important;
                 font-weight: 500 !important;
-                font-family: 'IBM Plex Sans', sans-serif !important;
+                font-family: 'Roboto Variable', sans-serif !important;
                 white-space: nowrap !important;
                 z-index: 1000 !important;
                 opacity: 0 !important;
@@ -2229,7 +2141,7 @@
             tempSpan.style.visibility = 'hidden';
             tempSpan.style.position = 'absolute';
             tempSpan.style.whiteSpace = 'nowrap';
-            tempSpan.style.fontFamily = button.style.fontFamily || 'IBM Plex Sans';
+            tempSpan.style.fontFamily = button.style.fontFamily || 'Roboto Variable';
             tempSpan.style.fontWeight = button.style.fontWeight || '600';
             tempSpan.textContent = text;
             document.body.appendChild(tempSpan);

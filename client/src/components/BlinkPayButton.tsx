@@ -1,5 +1,14 @@
 import { useEffect } from "react";
+import qrcode from "qrcode-generator";
 import blinkScriptUrl from "@assets/blink-pay-button.js?url";
+
+// The widget script calls this to draw its QR code locally.
+function createQrDataUrl(text: string) {
+  const qr = qrcode(0, "L");
+  qr.addData(text);
+  qr.make();
+  return qr.createDataURL(4, 4);
+}
 
 interface BlinkPayButtonProps {
   className?: string;
@@ -7,6 +16,8 @@ interface BlinkPayButtonProps {
 
 export default function BlinkPayButton({ className = "" }: BlinkPayButtonProps) {
   useEffect(() => {
+    (window as any).createQrDataUrl = createQrDataUrl;
+
     // Function to initialize the Blink widget
     const initBlinkWidget = () => {
       if (typeof (window as any).BlinkPayButton !== 'undefined') {

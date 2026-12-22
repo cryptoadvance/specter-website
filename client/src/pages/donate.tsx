@@ -68,7 +68,7 @@ const funders: Funder[] = [
   {
     name: "EINUNDZWANZIG",
     logo:
-      "https://einundzwanzig.space/img/media/einundzwanzig-square-inverted.svg",
+      "/images/donate/einundzwanzig.svg",
     logoLinkUrl: "https://x.com/_einundzwanzig_",
     sourceLinks: [
       {

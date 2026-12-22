@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import nostrIcon from "@assets/Nostr_logo_weiß.png";
 
 interface FooterProps {
@@ -8,9 +8,11 @@ interface FooterProps {
 
 export default function Footer({ showNewsletter = false }: FooterProps) {
   const newsletterRef = useRef<HTMLDivElement>(null);
+  // The form comes from EmailOctopus and pulls in Google, so it waits for a click.
+  const [loadForm, setLoadForm] = useState(false);
 
   useEffect(() => {
-    if (!showNewsletter || !newsletterRef.current) return;
+    if (!showNewsletter || !loadForm || !newsletterRef.current) return;
 
     const newsletterContainer = newsletterRef.current;
     if (newsletterContainer.querySelector(".emailoctopus-form")) return;
@@ -25,7 +27,7 @@ export default function Footer({ showNewsletter = false }: FooterProps) {
     return () => {
       newsletterContainer.replaceChildren();
     };
-  }, [showNewsletter]);
+  }, [showNewsletter, loadForm]);
 
   return (
     <footer className="bg-specter-navy py-16 mt-20">
@@ -115,6 +117,20 @@ export default function Footer({ showNewsletter = false }: FooterProps) {
             <h4 className="text-xl font-semibold mb-4 text-white">
               Stay up to date<br />with Specter
             </h4>
+            {!loadForm && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setLoadForm(true)}
+                  className="rounded-lg bg-specter-primary px-6 py-3 font-medium text-white hover:bg-specter-coral transition-colors duration-200"
+                >
+                  Show newsletter sign-up
+                </button>
+                <p className="mt-3 text-xs text-gray-400">
+                  Loads the form from EmailOctopus and Google reCAPTCHA.
+                </p>
+              </>
+            )}
             {/* EmailOctopus form will be loaded here */}
             <div ref={newsletterRef} className="max-w-md mx-auto">
               {/* The EmailOctopus script will inject the form here */}
