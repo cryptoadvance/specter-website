@@ -14,6 +14,7 @@ export default defineConfig({
         "/",
         "/desktop",
         "/hardware",
+        "/specter-2",
         "/downloads",
         "/vendors",
         "/build-guide",

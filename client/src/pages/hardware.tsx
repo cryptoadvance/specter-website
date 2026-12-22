@@ -80,6 +80,15 @@ export default function Hardware() {
             </p>
           </div>
 
+          {/* Specter 2 Prototype teaser */}
+          <Link
+            href="/specter-2"
+            className="block mb-20 rounded-xl border-2 border-dashed border-specter-primary bg-specter-navy p-6 text-center font-mono hover:border-specter-coral transition-colors duration-200"
+          >
+            <span className="text-specter-coral">[prototype]</span>{" "}
+            Specter 2 is in development. See the parts, the build tutorial and the experimental alpha &gt;&gt;
+          </Link>
+
           {/* Specter Firmware Section */}
           <section className="mb-20">
             <Card className="bg-specter-navy rounded-xl shadow-2xl border-0 overflow-hidden">
