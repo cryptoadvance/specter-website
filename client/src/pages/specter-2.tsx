@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Layout from "@/components/Layout";
 import SEO from "@/components/SEO";
 import "./specter-2.css";
@@ -20,7 +20,6 @@ import schnuartz2Photo from "@assets/specter2/community/schnuartz-2.jpg";
 import sandlabs21Photo from "@assets/specter2/community/sandlabs-21.jpg";
 import specterdiySquadPhoto from "@assets/specter2/community/specterdiy-squad.jpg";
 
-const NEWSLETTER_URL = "https://clavastack.com/specter-2/newsletter";
 const TUTORIAL_ID = "kTVC1R7nEdc";
 const FLASHER_URL = "https://sandman21vs.github.io/specter-diy/";
 const KIT_URL = "https://clavastack.com/products/esp32-p4-builder-set";
@@ -224,6 +223,45 @@ const communityPosts = [
 ];
 
 const external = { target: "_blank", rel: "noopener noreferrer" };
+
+// The same EmailOctopus form as in the footer of the rest of specter.solutions.
+// It only loads after a click, so the page contacts no third parties up front.
+function NewsletterSignup() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [loadForm, setLoadForm] = useState(false);
+
+  useEffect(() => {
+    if (!loadForm || !containerRef.current) return;
+
+    const container = containerRef.current;
+    if (container.querySelector(".emailoctopus-form")) return;
+
+    const script = document.createElement("script");
+    script.src = "https://eomail6.com/form/c51600a0-81ab-11f0-b46e-69c761b60369.js";
+    script.async = true;
+    script.setAttribute("data-form", "c51600a0-81ab-11f0-b46e-69c761b60369");
+    container.appendChild(script);
+
+    return () => {
+      container.replaceChildren();
+    };
+  }, [loadForm]);
+
+  return (
+    <>
+      {!loadForm && (
+        <button
+          type="button"
+          className="s2-btn s2-btn-solid w-full max-w-xl text-lg md:text-xl py-5"
+          onClick={() => setLoadForm(true)}
+        >
+          Sign up for the Specter 2 newsletter
+        </button>
+      )}
+      <div ref={containerRef} className="max-w-md mx-auto text-left" />
+    </>
+  );
+}
 
 function Tutorial() {
   // The preview picture is a copy kept in this repo and there is no embedded player,
@@ -463,7 +501,7 @@ export default function Specter2() {
             </dl>
 
             <div className="flex flex-col sm:flex-row flex-wrap gap-3">
-              <a className="s2-btn s2-btn-solid" href={NEWSLETTER_URL} {...external}>
+              <a className="s2-btn s2-btn-solid" href="#newsletter">
                 Notify me when it's ready
               </a>
               <a className="s2-btn" href="#build">Build one</a>
@@ -606,12 +644,9 @@ export default function Specter2() {
               <p className="s2-kicker">// tail -f releases.log</p>
               <h2 id="newsletter" className="s2-h2">Get told when it's really ready</h2>
               <p className="s2-lead mx-auto">
-                Updates on development, production and availability of Specter 2. The newsletter is hosted by
-                ClavaStack.
+                Updates on development, production and availability of Specter 2, from the Specter newsletter.
               </p>
-              <a className="s2-btn s2-btn-solid w-full max-w-xl text-lg md:text-xl py-5" href={NEWSLETTER_URL} {...external}>
-                Sign up for the Specter 2 newsletter ↗
-              </a>
+              <NewsletterSignup />
             </div>
           </section>
         </div>
