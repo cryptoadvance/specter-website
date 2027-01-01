@@ -18,7 +18,7 @@ function SignerKeyInfo() {
   return (
     <>
       Download and import the PGP Public key of "Specter Signer 2026" from{' '}
-      <a href="http://keyserver.ubuntu.com/pks/lookup?op=get&search=0x9dc33ca830589de3b3225c26eef5756b2ea42349" target="_blank" rel="noopener noreferrer" className={linkClass}>here</a>.
+      <a href="https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x9dc33ca830589de3b3225c26eef5756b2ea42349" target="_blank" rel="noopener noreferrer" className={linkClass}>here</a>.
       {' '}The fingerprint for this key is <code className="bg-specter-navy px-1 py-0.5 rounded">9DC3 3CA8 3058 9DE3 B322 5C26 EEF5 756B 2EA4 2349</code>.
       <div className="mt-2 p-3 bg-specter-navy/60 rounded-lg text-xs text-gray-300">
         This release key is certified by the personal PGP key of Kim Neunert (<a href="https://github.com/k9ert" target="_blank" rel="noopener noreferrer" className={linkClass}>@k9ert</a>),
